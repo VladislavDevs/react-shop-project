@@ -5,12 +5,10 @@ export const NavMenu = () => {
   const { favorites } = useFavorites();
   return (
     <div className="nav">
-      <NavLink to="/" className={({ isActive }) => isActive ? 'active' : ''}>Главная</NavLink>
-      <NavLink to="/list" className={({ isActive }) => isActive ? 'active' : ''}>Товары</NavLink>
-      <NavLink to="/about" className={({ isActive }) => isActive ? 'active' : ''}>О нас</NavLink>
-      <div style={{ marginLeft: 'auto', color: 'white' }}>
-        ⭐ Избранное: {favorites.length}
-      </div>
+      <NavLink to="/">Главная</NavLink>
+      <NavLink to="/list">Товары</NavLink>
+      <NavLink to="/favourites">Избранное ({favorites.length})</NavLink>
+      <NavLink to="/about">О нас</NavLink>
     </div>
   );
 };

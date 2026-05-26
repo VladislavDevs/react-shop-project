@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import React, { useEffect, useCallback } from 'react';
 import { useItems } from '../context/ItemsContext';
 import { Spinner } from '../components/Spinner';
 import { ErrorMessage } from '../components/ErrorMessage';
@@ -9,7 +9,7 @@ export const List = () => {
 
   useEffect(() => {
     loadItems();
-  }, []);
+  }, [loadItems]); // loadItems стабилен благодаря useCallback в контексте
 
   if (loading) return <Spinner />;
   if (error) return <ErrorMessage message={error} />;

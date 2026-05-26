@@ -10,18 +10,18 @@ export const ItemsProvider = ({ children }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  const loadItems = async () => {
-    if (items.length > 0) return; // уже загружены
-    setLoading(true);
-    try {
-      const data = await fetchItems();
-      setItems(data);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
+const loadItems = useCallback(async () => {
+  if (items.length > 0) return;
+  setLoading(true);
+  try {
+    const data = await fetchItems();
+    setItems(data);
+  } catch (err) {
+    setError(err.message);
+  } finally {
+    setLoading(false);
+  }
+}, [items.length]);
 
   return (
     <ItemsContext.Provider value={{ items, loading, error, loadItems, setItems }}>

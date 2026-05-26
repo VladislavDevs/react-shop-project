@@ -1,14 +1,15 @@
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { useFavorites } from '../context/FavoritesContext';
 
-export const ItemCard = ({ item }) => {
+export const ItemCard = React.memo(({ item }) => {
   const { isFavorite, addFavorite, removeFavorite } = useFavorites();
   const favorited = isFavorite(item.id);
 
-  const handleFavorite = () => {
+  const handleFavorite = React.useCallback(() => {
     if (favorited) removeFavorite(item.id);
     else addFavorite(item);
-  };
+  }, [favorited, item.id, addFavorite, removeFavorite]);
 
   return (
     <div className="card">
@@ -21,4 +22,4 @@ export const ItemCard = ({ item }) => {
       </button>
     </div>
   );
-};
+});
