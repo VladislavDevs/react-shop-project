@@ -1,0 +1,1 @@
+export const ErrorMessage = ({ message }) => <div className="error">❌ {message}</div>;
